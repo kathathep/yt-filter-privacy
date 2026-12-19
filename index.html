@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Privacy Policy for the Chrome extension YT Filter — Just Keywords.">
+  <meta name="description" content="Privacy Policy for the Chrome extension Keyword Filter for YouTube (formerly YT Filter — Just Keywords).">
   <meta name="referrer" content="no-referrer">
-  <title>Privacy Policy — YT Filter — Just Keywords</title>
+  <title>Privacy Policy — Keyword Filter for YouTube (YT Filter)</title>
   <style>
     :root {
       color-scheme: light dark;
@@ -143,21 +143,23 @@
   <main>
     <header>
       <h1>Privacy Policy</h1>
-      <p class="product">YT Filter — Just Keywords</p>
-      <p class="meta">Last updated: <time datetime="2026-10-20">October 20, 2026</time></p>
+      <p class="product">Keyword Filter for YouTube – Hide Videos &amp; Block Words</p>
+      <p class="meta">Formerly “YT Filter — Just Keywords”. Applies to version 0.4.0 and later.</p>
+      <p class="meta">Last updated: <time datetime="2026-12-19">December 19, 2026</time></p>
     </header>
 
     <section class="summary" aria-labelledby="summary-heading">
       <h2 id="summary-heading">Summary</h2>
       <ul>
-        <li>The extension stores only your keyword list, your members-only filter setting, and your chosen interface language, in your own browser.</li>
+        <li>The extension stores only your keyword list, your members-only filter setting, your chosen interface language, and a single number counting how many videos it has hidden, in your own browser.</li>
+        <li>Export and Import work only with files on your own computer that you choose. Nothing is uploaded.</li>
         <li>It reads video titles, descriptions, and badges shown on YouTube video cards only to decide which cards to hide, inside your browser.</li>
         <li>It makes no network requests. No information leaves your browser, and nothing is sold or shared.</li>
       </ul>
     </section>
 
     <h2>What the extension does</h2>
-    <p>YT Filter — Just Keywords is a Chrome extension that hides YouTube videos when a keyword you add appears in the video's title, or in the description text shown on the video card. If you turn on the members-only option, it also hides videos that YouTube marks with a "Members only" badge. It runs only on <code>https://www.youtube.com/</code>.</p>
+    <p>Keyword Filter for YouTube (formerly YT Filter — Just Keywords) is a Chrome extension that hides YouTube videos when a keyword you add appears in the video's title, or in the description text shown on the video card. If you turn on the members-only option, it also hides videos that YouTube marks with a "Members only" badge. It runs only on <code>https://www.youtube.com/</code>.</p>
 
     <h2>Information the extension accesses</h2>
     <p>On www.youtube.com pages, the extension reads the following page content that YouTube already displays in your browser:</p>
@@ -166,18 +168,23 @@
       <li><strong>Description text shown on a video card</strong>, where YouTube displays it (mostly in search results). The extension does not fetch full video descriptions.</li>
       <li><strong>Badges shown on a video card</strong>, to detect YouTube's "Members only" badge when the members-only option is on.</li>
       <li><strong>Page layout information</strong> (for example, how many videos YouTube shows per row), used to arrange the remaining videos after matching videos are hidden.</li>
+      <li><strong>A video's ID</strong> (from the card's link), used only to avoid counting the same hidden video twice. This is kept only in the page's memory and is not stored.</li>
       <li>Whether <strong>you click the "Show less" button of a shelf</strong> (such as "Breaking news"), so the extension does not re-expand a shelf you collapsed yourself. This is kept only in the page's memory and is not stored.</li>
     </ul>
     <p>This content is processed only inside your browser to decide which video cards to hide. It is not stored and is not sent anywhere.</p>
 
     <h2>Information the extension stores</h2>
-    <p>The extension uses the Chrome storage API (<code>chrome.storage.local</code>) to store exactly three settings in your browser:</p>
+    <p>The extension uses the Chrome storage API (<code>chrome.storage.local</code>) to store exactly four items in your browser:</p>
     <ul>
       <li><strong>keywords</strong> — the words you add in the extension popup.</li>
       <li><strong>hideMembersOnly</strong> — whether the "Hide members-only videos" option is on (off by default).</li>
       <li><strong>language</strong> — the interface language (Thai or English), saved only if you choose it with the TH | EN buttons.</li>
+      <li><strong>hiddenTotal</strong> — a single number: how many videos the extension has hidden in total. It contains no titles, video IDs, channels, or dates, and is shown only to you in the popup.</li>
     </ul>
     <p>These settings are not synced to other devices by the extension. You can remove a keyword at any time with the × button. Chrome removes the extension's local storage when you uninstall the extension.</p>
+
+    <h2>Export and Import</h2>
+    <p><strong>Export</strong> creates a file (<code>.json</code>) containing your keyword list and saves it to your computer through your browser's normal download. <strong>Import</strong> reads a file that you select yourself and adds its keywords to your list; existing keywords are kept. Both happen entirely inside your browser: the file is never uploaded, and the extension does not use the <code>downloads</code> permission or access any other files.</p>
 
     <h2>How keyword settings are handled</h2>
     <p>When you add or remove a keyword in the popup, the updated list is saved to <code>chrome.storage.local</code>. The extension's script on YouTube reads this list and applies it to the page right away. Keywords are used only for matching against video titles and card descriptions.</p>
@@ -199,7 +206,7 @@
 
     <h2>Permissions</h2>
     <ul>
-      <li><strong>storage</strong> — to save your keywords, members-only setting, and language preference locally.</li>
+      <li><strong>storage</strong> — to save your keywords, members-only setting, language preference, and hidden-video count locally.</li>
       <li><strong>Access to <code>https://www.youtube.com/*</code></strong> (content script) — to hide matching videos on YouTube. The extension does not run on any other website.</li>
     </ul>
 
@@ -213,7 +220,7 @@
     <p>QSS — <a href="mailto:tk7013@gmail.com">tk7013@gmail.com</a></p>
 
     <footer>
-      <p>YT Filter — Just Keywords is an independent tool and is not affiliated with or endorsed by YouTube or Google.</p>
+      <p>Keyword Filter for YouTube is an independent tool and is not affiliated with or endorsed by YouTube or Google.</p>
     </footer>
   </main>
 </body>
